@@ -1,21 +1,25 @@
 package com.vqn.projectjspmobile.data.network
 
-import okhttp3.OkHttpClient
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import javax.inject.Singleton
 
+@Module
+@InstallIn(SingletonComponent::class)
 class RetrofitClient {
-
-    var okHttpClient: OkHttpClient? = null
-
     var retrofit : Retrofit? = null
 
+    @Provides
+    @Singleton
     fun getRetrofitInstance(baseUrl: String): Retrofit {
         if (retrofit == null) {
-            okHttpClient = OkHttpClient.Builder().build()
             retrofit = Retrofit.Builder()
                 .baseUrl(baseUrl)
-                .client(okHttpClient!!)
+                .client(OkHttpUtils.getUnsafeOkHttpClient())
                 .addConverterFactory(GsonConverterFactory.create())
                 .build()
         }
