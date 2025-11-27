@@ -3,9 +3,14 @@ package com.vqn.projectjspmobile.screen.auth.login
 import androidx.lifecycle.ViewModel
 import com.vqn.projectjspmobile.data.domain.request.LoginRequest
 import com.vqn.projectjspmobile.domain.usecase.auth.LoginUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import javax.inject.Inject
 
-class LoginViewModel : ViewModel() {
+@HiltViewModel
+class LoginViewModel @Inject constructor(
+    private val loginUseCase: LoginUseCase
+) : ViewModel() {
 
 
     private val _uiState = MutableStateFlow<LoginUiState>(LoginUiState())
@@ -20,16 +25,14 @@ class LoginViewModel : ViewModel() {
     }
 
     suspend fun login(email: String, password: String) {
-        // Implement login logic using loginUseCase
-//        val result = loginUseCase.login(LoginRequest(email, password))
-//
-//        if (result.isSuccess) {
-//            val response = result.getOrNull()
-//            // Handle successful login
-//        } else {
-//            val exception = result.exceptionOrNull()
-//            // Handle login failure
-//        }
+//         Implement login logic using loginUseCase
+        val result = loginUseCase.login(LoginRequest(email, password))
+
+        if (result.success) {
+            // Handle successful login
+        } else {
+            // Handle login failure
+        }
 
     }
 

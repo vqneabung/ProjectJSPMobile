@@ -15,9 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+
 
 @Composable
-fun LoginScreen(loginViewModel: LoginViewModel = LoginViewModel()) {
+fun LoginScreen(
+    loginViewModel: LoginViewModel = hiltViewModel<LoginViewModel>()
+) {
+
     Column(modifier = Modifier.padding(16.dp).fillMaxWidth()) {
         val state = loginViewModel.uiState.collectAsState()
 
