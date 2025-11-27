@@ -2,12 +2,11 @@ package com.vqn.projectjspmobile.screen.auth.login
 
 import androidx.lifecycle.ViewModel
 import com.vqn.projectjspmobile.data.domain.request.LoginRequest
-import com.vqn.projectjspmobile.domain.usecase.LoginUseCase
+import com.vqn.projectjspmobile.domain.usecase.auth.LoginUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class LoginViewModel : ViewModel() {
 
-    private val loginUseCase = LoginUseCase();
 
     private val _uiState = MutableStateFlow<LoginUiState>(LoginUiState())
     val uiState = _uiState;
