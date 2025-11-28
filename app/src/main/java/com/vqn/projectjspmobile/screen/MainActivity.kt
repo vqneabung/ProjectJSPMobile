@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.vqn.projectjspmobile.screen.auth.login.LoginScreen
 import com.vqn.projectjspmobile.ui.theme.ProjectJSPMobileTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -22,7 +23,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProjectJSPMobileTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize().padding(16.dp)) { innerPadding ->
                     LoginScreen(modifier = Modifier.padding(innerPadding) )
                 }
             }
