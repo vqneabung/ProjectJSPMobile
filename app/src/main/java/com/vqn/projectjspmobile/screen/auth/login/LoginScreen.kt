@@ -20,10 +20,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @Composable
 fun LoginScreen(
+    modifier: Modifier,
     loginViewModel: LoginViewModel = hiltViewModel<LoginViewModel>()
 ) {
 
-    Column(modifier = Modifier.padding(16.dp).fillMaxWidth()) {
+    Column(modifier = modifier) {
         val state = loginViewModel.uiState.collectAsState()
 
         OutlinedTextField(
@@ -61,5 +62,5 @@ fun LoginScreen(
 @Preview("Login Screen")
 @Composable
 fun LoginScreenPreview() {
-    LoginScreen()
+    LoginScreen(Modifier.fillMaxWidth().padding(16.dp))
 }

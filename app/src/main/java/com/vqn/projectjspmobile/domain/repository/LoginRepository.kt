@@ -8,9 +8,9 @@ import retrofit2.http.POST
 
 interface LoginRepository {
 
-    @POST("/auth/login")
+    @POST("auth/login")
     suspend fun loginUser(
         @Body loginRequest: LoginRequest
-    ): Result<BaseResponse<LoginResponse>>
+    ): BaseResponse<LoginResponse>
 
 }

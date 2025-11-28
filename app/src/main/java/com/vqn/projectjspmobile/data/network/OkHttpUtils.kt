@@ -1,6 +1,10 @@
 package com.vqn.projectjspmobile.data.network
 
 import android.annotation.SuppressLint
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import java.security.SecureRandom
 import java.security.cert.CertificateException
@@ -13,8 +17,11 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.X509TrustManager
 
 
+@Module
+@InstallIn(SingletonComponent::class)
 class OkHttpUtils {
     companion object {
+        @Provides
         fun getUnsafeOkHttpClient(): OkHttpClient {
             try {
                 val trustAllCerts: Array<TrustManager?> =
