@@ -12,19 +12,44 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import com.vqn.projectjspmobile.screen.auth.login.LoginScreen
+import com.vqn.projectjspmobile.screen.component.navbar.NavigationBar
+import com.vqn.projectjspmobile.screen.component.navbar.NavigationHost
 import com.vqn.projectjspmobile.ui.theme.ProjectJSPMobileTheme
+import com.vqn.projectjspmobile.utils.Destination
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    val startDestination = Destination.LOGIN
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val navController = rememberNavController();
             ProjectJSPMobileTheme {
-                Scaffold(modifier = Modifier.fillMaxSize().padding(16.dp)) { innerPadding ->
-                    LoginScreen(modifier = Modifier.padding(innerPadding) )
+                Scaffold(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    bottomBar = {
+                        NavigationBar(
+                            navController = navController,
+                            startDestination = startDestination
+                        )
+                    }
+
+                ) { innerPadding ->
+                    NavigationHost(
+                        navController = navController,
+                        startDestination = startDestination,
+                        modifier = Modifier.padding(
+                            innerPadding
+                        )
+                    )
                 }
             }
         }

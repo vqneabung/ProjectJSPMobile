@@ -19,16 +19,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.vqn.projectjspmobile.domain.state.ResponseState
 import com.vqn.projectjspmobile.screen.component.auth.SampleLoginDialog
 
 
 @Composable
 fun LoginScreen(
-    modifier: Modifier,
     loginViewModel: LoginViewModel = hiltViewModel<LoginViewModel>()
 ) {
-    Column(modifier = modifier) {
+    Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
         val state = loginViewModel.uiState.collectAsState()
+        val loginResultState = loginViewModel.authState.collectAsState()
 
         OutlinedTextField(
             value = state.value.email,
@@ -62,23 +63,16 @@ fun LoginScreen(
             }
         }
 
-        if (state.value.isSuccess == true) {
+
+        if (loginResultState.value is ResponseState.Success) {
+          Text("Login Successful!")
+        } else if (loginResultState.value is ResponseState.Error) {
+            val errorState = loginResultState.value as ResponseState.Error
            Text(
-                text = "Login Successful!",
-                modifier = Modifier
-                     .fillMaxWidth()
-                     .padding(top = 16.dp)
+                text = "Login Failed: ${errorState.error}"
            )
-        } else {
-            state.value.errorMessage?.let { errorMessage ->
-                Text(
-                    text = "Login Failed: $errorMessage",
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp)
-                )
-            }
         }
+
     }
 }
 
@@ -86,7 +80,5 @@ fun LoginScreen(
 @Preview("Login Screen")
 @Composable
 fun LoginScreenPreview() {
-    LoginScreen(Modifier
-        .fillMaxWidth()
-        .padding(16.dp))
+    LoginScreen()
 }
