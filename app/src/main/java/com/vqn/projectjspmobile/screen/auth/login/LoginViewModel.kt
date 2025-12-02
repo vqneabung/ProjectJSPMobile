@@ -36,6 +36,7 @@ class LoginViewModel @Inject constructor(
     }
 
     suspend fun login(email: String, password: String) {
+        _authState.value = ResponseState.Loading
         try {
             val result = loginUseCase.login(LoginRequest(email, password))
             if (result.success) {

@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     kotlin("kapt") version "2.2.21"
     id("com.google.dagger.hilt.android")
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.2.21"
 }
 
 android {
@@ -27,6 +28,7 @@ android {
             val properties = Properties()
             properties.load(propertiesFile.inputStream())
             buildConfigField("String", "AUTH_BASE_URL", "\"${properties.getProperty("auth.base.url")}\"")
+            buildConfigField("String", "PROJECTJSP_BASE_URL", "\"${properties.getProperty("projectjsp.base.url")}\"")
         }
     }
 
@@ -69,6 +71,11 @@ dependencies {
     implementation(libs.retrofit2.converter.gson)
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.datastore)
+    implementation(libs.androidx.datastore.core)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.datastore.preferences.core)
+    implementation(libs.kotlinx.serialization.json)
     kapt(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

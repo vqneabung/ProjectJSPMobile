@@ -23,4 +23,10 @@ enum class Destination(
         icon = Icons.Default.Menu,
         contentDescription = "Navigate to Login Screen"
     ),
+    CATEGORY(
+        route = "category",
+        label = "Category",
+        icon = Icons.Default.Menu,
+        contentDescription = "Navigate to Category Screen"
+    )
 }
