@@ -1,5 +1,6 @@
 package com.vqn.projectjspmobile.screen.admin.category
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vqn.projectjspmobile.data.domain.response.CategoryResponse
@@ -12,6 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CategoryViewModel @Inject constructor(
+    saveStateHandle : SavedStateHandle,
     val categoryUseCase: CategoryUseCase
 ) : ViewModel() {
 
@@ -42,6 +44,7 @@ class CategoryViewModel @Inject constructor(
             getAllCategory()
         }
     }
+
 
 
 

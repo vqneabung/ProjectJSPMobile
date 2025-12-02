@@ -52,18 +52,18 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     topBar = {
-                        TopAppBar(
-                            colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                titleContentColor = MaterialTheme.colorScheme.primary,
-                            ),
-                            title = {
-                                Text("Small Top App Bar")
-                            }
-                        )
+//                        TopAppBar(
+//                            colors = TopAppBarDefaults.topAppBarColors(
+//                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+//                                titleContentColor = MaterialTheme.colorScheme.primary,
+//                            ),
+//                            title = {
+//                                Text("Small Top App Bar")
+//                            }
+//                        )
                     },
                 ) { innerPadding ->
-                    Scaffold (modifier = Modifier.padding(innerPadding).padding(horizontal = 10.dp)) { innerPad ->
+                    Scaffold (modifier = Modifier.padding(innerPadding)) { innerPad ->
                         NavigationHost(
                             navController = navController,
                             startDestination = startDestination,

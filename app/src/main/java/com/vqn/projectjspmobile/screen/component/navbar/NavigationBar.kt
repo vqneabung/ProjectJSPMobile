@@ -2,12 +2,10 @@ package com.vqn.projectjspmobile.screen.component.navbar
 
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,7 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import com.vqn.projectjspmobile.screen.admin.category.CategoryCreateScreen
+import com.vqn.projectjspmobile.screen.admin.category.CategoryEditScreen
 import com.vqn.projectjspmobile.screen.admin.category.CategoryScreen
 import com.vqn.projectjspmobile.screen.auth.login.LoginScreen
 import com.vqn.projectjspmobile.utils.Destination
@@ -33,22 +32,27 @@ fun NavigationBar(
     val startDestination = startDestination
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
 
-    NavigationBar(windowInsets = NavigationBarDefaults.windowInsets, modifier = Modifier.fillMaxWidth()) {
+    NavigationBar(
+        windowInsets = NavigationBarDefaults.windowInsets,
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Destination.entries.forEachIndexed { index, destination ->
-            NavigationBarItem(
-                selected = selectedDestination == index,
-                onClick = {
-                    navController.navigate(route = destination.route)
-                    selectedDestination = index
-                },
-                icon = {
-                    Icon(
-                        destination.icon,
-                        contentDescription = destination.contentDescription
-                    )
-                },
-                label = { Text(destination.label) }
-            )
+            if (destination.isShow) {
+                NavigationBarItem(
+                    selected = selectedDestination == index,
+                    onClick = {
+                        navController.navigate(route = destination.route)
+                        selectedDestination = index
+                    },
+                    icon = {
+                        Icon(
+                            destination.icon,
+                            contentDescription = destination.contentDescription
+                        )
+                    },
+                    label = { Text(destination.label) }
+                )
+            }
         }
     }
 }
@@ -70,11 +74,20 @@ fun NavigationHost(
                 when (destination) {
                     Destination.LOGIN -> LoginScreen()
                     Destination.HOME -> TODO()
-                    Destination.CATEGORY -> CategoryScreen()
+                    Destination.CATEGORY -> CategoryScreen(
+                        onToCreateCategory = {
+                            navController.navigate(Destination.CATEGORY_ADD.route)
+                        },
+                    )
+
+                    Destination.CATEGORY_ADD -> CategoryCreateScreen(onBack = {
+                        navController.popBackStack()
+                    })
+
+                    Destination.CATEGORY_EDIT -> CategoryEditScreen()
+                    // Handle unexpected cases
                 }
             }
         }
     }
-
-
 }

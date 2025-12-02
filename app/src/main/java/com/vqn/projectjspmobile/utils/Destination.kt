@@ -9,7 +9,8 @@ enum class Destination(
     val route: String,
     val label: String,
     val icon: ImageVector,
-    val contentDescription: String
+    val contentDescription: String,
+    val isShow : Boolean = true
 ) {
     HOME(
         route = "home",
@@ -28,5 +29,19 @@ enum class Destination(
         label = "Category",
         icon = Icons.Default.Menu,
         contentDescription = "Navigate to Category Screen"
-    )
+    ),
+    CATEGORY_ADD(
+        route = "category_add",
+        label = "Add Category",
+        icon = Icons.Default.Menu,
+        contentDescription = "Navigate to Add Category Screen",
+        isShow = false
+    ),
+    CATEGORY_EDIT(
+        route = "category_edit",
+        label = "Edit Category",
+        icon = Icons.Default.Menu,
+        contentDescription = "Navigate to Edit Category Screen",
+        isShow = false
+    );
 }
