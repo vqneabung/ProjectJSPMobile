@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -31,10 +32,14 @@ fun CategoryEditScreen(
     categoryEditViewModel: CategoryEditViewModel = hiltViewModel<CategoryEditViewModel>()
 ) {
 
+    LaunchedEffect(Unit) {
+        categoryEditViewModel.onGetCategoryById(categoryId())
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Create Category") },
+                title = { Text("Edit Category") },
                 navigationIcon = {
                     IconButton(
                         onClick = { onBack() }
@@ -62,7 +67,6 @@ fun CategoryEditScreen(
             val requestState = categoryEditViewModel.requestUiState.collectAsState()
             val responseState = categoryEditViewModel.responseUiState.collectAsState()
             val categoryIdUiState = categoryEditViewModel.categoryIdUiState.collectAsState()
-            categoryEditViewModel.onGetCategoryById(categoryId())
 
             OutlinedTextField(
                 value = requestState.value.categoryName,

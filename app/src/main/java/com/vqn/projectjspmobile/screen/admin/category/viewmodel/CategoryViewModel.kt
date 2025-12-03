@@ -20,9 +20,6 @@ class CategoryViewModel @Inject constructor(
         MutableStateFlow<ResponseState<List<CategoryResponse>>>(ResponseState())
     val categoryUiState = _categoryUiState
 
-    init {
-        onGetCategoryList()
-    }
 
     suspend fun getAllCategory() {
         try {

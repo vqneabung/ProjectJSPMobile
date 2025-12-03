@@ -11,6 +11,7 @@ import androidx.compose.material.Button
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +30,11 @@ fun CategoryScreen(
     onToCreateCategory: () -> Unit,
     onToEditCategory: (categoryId: String) -> Unit,
 ) {
+    // Fetch category list
+    LaunchedEffect(Unit) {
+        categoryViewModel.onGetCategoryList()
+    }
+
     Scaffold(
         bottomBar = {
             Row (horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
