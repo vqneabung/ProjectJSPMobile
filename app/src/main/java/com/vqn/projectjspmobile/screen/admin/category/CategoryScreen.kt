@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.vqn.projectjspmobile.data.domain.response.CategoryResponse
 import com.vqn.projectjspmobile.domain.state.ResponseState
+import com.vqn.projectjspmobile.screen.admin.category.viewmodel.CategoryViewModel
 import com.vqn.projectjspmobile.screen.component.admin.category.CategoryItem
 
 @Composable
@@ -26,6 +27,7 @@ import com.vqn.projectjspmobile.screen.component.admin.category.CategoryItem
 fun CategoryScreen(
     categoryViewModel: CategoryViewModel = hiltViewModel<CategoryViewModel>(),
     onToCreateCategory: () -> Unit,
+    onToEditCategory: (categoryId: String) -> Unit,
 ) {
     Scaffold(
         bottomBar = {
@@ -45,8 +47,9 @@ fun CategoryScreen(
             LazyColumn {
                 items(categories.size) { index ->
                     CategoryItem(
+                        { onToEditCategory(categories[index].categoryID) },
                         categories[index].categoryName,
-                        categories[index].description
+                        categories[index].description,
                     )
                 }
             }

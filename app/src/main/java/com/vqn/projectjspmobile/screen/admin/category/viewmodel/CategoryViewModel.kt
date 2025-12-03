@@ -1,4 +1,4 @@
-package com.vqn.projectjspmobile.screen.admin.category
+package com.vqn.projectjspmobile.screen.admin.category.viewmodel
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -13,11 +13,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CategoryViewModel @Inject constructor(
-    saveStateHandle : SavedStateHandle,
     val categoryUseCase: CategoryUseCase
 ) : ViewModel() {
 
-    private val _categoryUiState = MutableStateFlow<ResponseState<List<CategoryResponse>>>(ResponseState())
+    private val _categoryUiState =
+        MutableStateFlow<ResponseState<List<CategoryResponse>>>(ResponseState())
     val categoryUiState = _categoryUiState
 
     init {
@@ -45,8 +45,4 @@ class CategoryViewModel @Inject constructor(
         }
     }
 
-
-
-
 }
-

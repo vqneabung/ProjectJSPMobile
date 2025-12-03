@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.savedstate.serialization.saved
 import com.vqn.projectjspmobile.screen.admin.category.CategoryCreateScreen
 import com.vqn.projectjspmobile.screen.admin.category.CategoryEditScreen
 import com.vqn.projectjspmobile.screen.admin.category.CategoryScreen
@@ -78,13 +79,28 @@ fun NavigationHost(
                         onToCreateCategory = {
                             navController.navigate(Destination.CATEGORY_ADD.route)
                         },
+                        onToEditCategory = { categoryId ->
+                            navController.currentBackStackEntry?.savedStateHandle?.set("categoryId", categoryId)
+                            navController.navigate(Destination.CATEGORY_EDIT.route)
+                        }
                     )
 
                     Destination.CATEGORY_ADD -> CategoryCreateScreen(onBack = {
                         navController.popBackStack()
                     })
 
-                    Destination.CATEGORY_EDIT -> CategoryEditScreen()
+                    Destination.CATEGORY_EDIT -> {
+                        CategoryEditScreen(
+                            categoryId = {
+                                navController.previousBackStackEntry
+                                    ?.savedStateHandle
+                                    ?.get<String>("categoryId") ?: ""
+                            },
+                            onBack = {
+                                navController.popBackStack()
+                            }
+                        )
+                    }
                     // Handle unexpected cases
                 }
             }
